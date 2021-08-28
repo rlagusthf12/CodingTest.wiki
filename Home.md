@@ -1,4 +1,4 @@
-로또의 최고순위와 최저순위
+로또의 최고순위와 최저순위 (20분소요)
 
 class Solution {
     public int[] solution(int[] lottos, int[] win_nums) {
