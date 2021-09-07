@@ -289,3 +289,88 @@ class Solution {
         return answer;
     }
 }
+
+소수 만들기(1시간 30분소요)
+
+class Solution {
+    public int solution(int[] nums) {
+        int answer = 0;
+        int result=0;
+        for(int i=0; i<nums.length-2; i++){
+
+            for(int k=i+1; k<nums.length-1;k++){
+                           
+                for(int l=k+1; l<nums.length; l++){
+                    
+                    result  = nums[i]+nums[k]+nums[l];
+                    
+                    for(int z=2; z<=result; z++){
+                       
+                        if(result%z==0&&z!=result){
+                             break;                         
+                       } else if(result==z){
+                           answer+=1;
+                       }
+                                 
+                    }
+                }
+              }
+            }
+       
+
+        return answer;
+    }
+}
+
+
+완주하지 못한 선수
+
+
+import java.util.*;
+
+class Solution {
+    public String solution(String[] participant, String[] completion) {       
+         String answer = "";
+      Arrays.sort(participant);
+      Arrays.sort(completion);
+       
+        for(int i=0; i<completion.length; i++){
+          
+            if(!participant[i].equals(completion[i])){
+                answer=participant[i];
+                break;
+            } 
+            
+        }
+        
+        if(answer==""){
+            answer=participant[completion.length];
+         }
+       
+        return answer;
+}
+}
+
+
+K번째수
+
+import java.util.Arrays;
+
+
+class Solution {
+    public int[] solution(int[] array, int[][] commands) {
+        
+        int[] answer = new int[commands.length];
+           
+        for(int i=0; i<commands.length; i++){
+             int[] temp = array;
+           temp = Arrays.copyOfRange(temp, commands[i][0]-1, commands[i][1]);
+        
+          Arrays.sort(temp);    
+            answer[i]=temp[commands[i][2]-1];
+            
+        }
+        
+        return answer;
+    }
+}
